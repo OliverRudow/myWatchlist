@@ -5,9 +5,6 @@ __version__: str = "0.1.0"
 __author__: str = "Oliver Rudow"
 __copyright__: str = "Copyright 2026, Brain Center Höfen"
 
-# Press ⌃R to execute it or replace it with your code.
-# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
-
 import dataclasses
 import sqlite3
 from mydatabase import mySQLDataBase, myTableSQL
@@ -46,12 +43,12 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
 
     # value
     _str_ranking_watch_list_quote_isin_value: str = dataclasses.field(repr=False, default='')
-    _float_ranking_watch_list_analyst_score_value: str | float = dataclasses.field(repr=False, default='')
-    _float_ranking_watch_list_derivate_score_value: str | float = dataclasses.field(repr=False, default='')
-    _float_ranking_watch_list_fundamentals_score_value: str | float = dataclasses.field(repr=False, default='')
-    _float_ranking_watch_list_performance_score_value: str | float = dataclasses.field(repr=False, default='')
-    _float_ranking_watch_list_overall_score_value: str | float = dataclasses.field(repr=False, default='')
-    _int_ranking_watch_list_shift_value: str | int = dataclasses.field(repr=False, default='')
+    _float_ranking_watch_list_analyst_score_value: float | None = dataclasses.field(repr=False, default=None)
+    _float_ranking_watch_list_derivate_score_value: float | None = dataclasses.field(repr=False, default=None)
+    _float_ranking_watch_list_fundamentals_score_value: float | None = dataclasses.field(repr=False, default=None)
+    _float_ranking_watch_list_performance_score_value: float | None = dataclasses.field(repr=False, default=None)
+    _float_ranking_watch_list_overall_score_value: float | None = dataclasses.field(repr=False, default=None)
+    _int_ranking_watch_list_shift_value: int | None = dataclasses.field(repr=False, default=None)
 
     # source tables
     _str_source_table_name_analyst_eval: str = dataclasses.field(repr=False, default="")

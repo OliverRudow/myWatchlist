@@ -1,0 +1,31 @@
+[tool.poetry]
+name = "mywatchlist"
+version = "0.1.0"
+description = "Watch list for stocks and ETFs with ranking, scoring, and reporting capabilities."
+authors = ["oliverrudow <oliver.rudow@googlemail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = ">=3.10"
+yfinance = "^1.7.0"
+pandas = "^3.1.1"
+mytuple = {path = "../myTuple", develop = true}
+mydatabase = {path = "../myDataBase", develop = true}
+myfilebase = {path = "../myFileBase", develop = true}
+mysharesdefinition = {path = "../mySharesDefinition", develop = true}
+mystaticwatchlist = {path = "../myStaticWatchList", develop = true}
+myanalystwatchlist = {path = "../myAnalystWatchList", develop = true}
+myderivatewatchlist = {path = "../MyDerivateWatchList", develop = true}
+myfundamentalswatchlist = {path = "../myFundamentalsWatchList", develop = true}
+myperformancewatchlist = {path = "../myPerformanceWatchList", develop = true}
+mycalendarwatchlist = {path = "../myCalendarWatchList", develop = true}
+mytimeseries = {path = "../myTimeSeries", develop = true}
+myyfinance = {path = "../myYFinance", develop = true}
+mysharesreport = {path = "../mySharesReport", develop = true}
+
+[tool.poetry.group.dev.dependencies]
+pandas-stubs = "~=3.1.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

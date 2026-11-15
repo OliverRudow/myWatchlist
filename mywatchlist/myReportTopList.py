@@ -6,9 +6,6 @@ __author__: str = "Oliver Rudow"
 __email__: str = "oliver.rudow@googlemail.com"
 __copyright__: str = "Copyright 2026, Brain Center Höfen"
 
-# Press ⌃R to execute it or replace it with your code.
-# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
-
 import dataclasses
 from typing import Optional
 from mytuple import myTuple
@@ -20,18 +17,20 @@ from mywatchlist import myTableSQLReportTopList
 
 @dataclasses.dataclass(init=False)
 class MyReportTopList(mySQLDataBase.MySQLDataBase):
-    """
+    """Report-Generierung über SQL-Abfragen.
 
+    Erstellt zusammengefasste Report-Tabellen mit den wichtigsten Informationen
+    für den Export, basierend auf Ranking- und Performance-Daten.
     """
     # Tuple Definition
-    _index_tuple: myTuple.MyTuple = dataclasses.field(repr=False, default_factory=type(myTuple.MyTuple))
+    _index_tuple: myTuple.MyTuple = dataclasses.field(repr=False, default_factory=myTuple.MyTuple)
 
     # FileBase
-    _my_file: myFileBase.MyFileBase = dataclasses.field(repr=False, default_factory=type(myFileBase.MyFileBase))
+    _my_file: myFileBase.MyFileBase = dataclasses.field(repr=False, default_factory=myFileBase.MyFileBase)
 
     # SQL Table Static Watch List
     _my_table_sql_report_top_list: myTableSQLReportTopList.MyTableSQLReportTopList = (
-        dataclasses.field(repr=False, default_factory=type(myTableSQLReportTopList.MyTableSQLReportTopList)))
+        dataclasses.field(repr=False, default_factory=myTableSQLReportTopList.MyTableSQLReportTopList))
 
     # table data as list of dict from SQL Data Base
 
@@ -83,16 +82,16 @@ class MyReportTopList(mySQLDataBase.MySQLDataBase):
 
         self._list_column_names = self._my_table_sql_report_top_list.get_column_names()
 
-        if self._list_column_names.__len__() == 0:
+        if len(self._list_column_names) == 0:
 
             self._list_column_names = myReportTopListDefinitions.LIST_REPORT_TOP_LIST_COLUMN_NAMES
 
-        elif self._list_column_names.__len__() < len(
+        elif len(self._list_column_names) < len(
                 myReportTopListDefinitions.LIST_REPORT_TOP_LIST_COLUMN_NAMES):
 
             self._list_column_names = myReportTopListDefinitions.LIST_REPORT_TOP_LIST_COLUMN_NAMES
 
-        self._int_num_columns = self._list_column_names.__len__()
+        self._int_num_columns = len(self._list_column_names)
 
     def reset_report_top_list(self) -> None:
 

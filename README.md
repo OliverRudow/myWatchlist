@@ -1,61 +1,77 @@
 # myWatchList
 
-MyWatchList is a watch list for stocks and ETFs made of different sub-lists. The application aggregates data from various sources to provide a comprehensive overview, rank assets based on custom scores, and generate exportable reports.
+myWatchList ist eine Watchlist-Anwendung für Aktien und ETFs, die Daten aus verschiedenen Quellen aggregiert, Werte nach benutzerdefinierten Scores rankt und exportierbare Reports generiert.
 
-## Key Features & Sub-Lists
+## Hauptfunktionen
 
-* **Static Watch List**: Contains essential information including quote names, ISIN numbers, industry, sector, and currency details.
-* **Analyst Data**: Tracks expert market opinions, targets, and ratings.
-* **Derivatives Information**: Holds detailed data on related options, futures, or structured products.
-* **Fundamental Data**: Shows core financial metrics and company health indicators for each quote.
-* **Performance Metrics**: Tracks historical returns, price changes, and volatility.
+- **Static Watch List**: Basisdaten inklusive Wertnamen, ISIN-Nummern, Branche, Sektor und Währung.
+- **Analyst Data**: Expertenmeinungen, Kursziele und Bewertungen.
+- **Derivatives Information**: Daten zu Optionen, Futures und strukturierten Produkten.
+- **Fundamental Data**: Kernfinanzen und Unternehmenskennzahlen.
+- **Performance Metrics**: Historische Renditen, Preisveränderungen und Volatilität.
+- **Score Rankings**: Zentrale Rangliste basierend auf berechneten Score-Werten.
+- **Reporting List**: Zusammengefasste Übersicht optimiert für Datenexport.
 
-## Scoring & Reports
-
-* **Score Rankings**: Compiles calculated score values derived from all data points into a centralized ranking list.
-* **Reporting List**: A streamlined overview containing the most important information, optimized for data export.
-Verwende Code mit Vorsicht.Möchtest du, dass ich noch Abschnitte für die Installation, die Technologie-Stacks oder Anwendungsbeispiele hinzufüge?KI-Antworten können Fehler enthalten. Weitere Informationen
-
-## Project Structure
-
-This module coordinates directly with your file utilities and shares configuration scripts:
-
-```text
-your_package/
-├── __init__.py
-├── myWatchListContainer                  # This module
-├── myRankingWatchList                    # Holds all Score Values 
-├── myReportTopList                       # Summerized Date
-├── myTableSQLRankingWatchList            # Defines the SQL Data Table for the Ranking
-├── myTableSQLReportTopList               # Defines the SQL Data Table for the Report Top List
-
-
-## Features
-
-
-## Design Configurations
-
-
-## Dependencies
-
-Ensure your execution environment has the standard data and layout processing requirements installed:
+## Installation
 
 ```bash
-pip install reportlab
+pip install .
 ```
 
-## Quick Start
+Oder mit Poetry:
 
-Initialize `myInvestments` by setting an active working directory and defining your target output filename:
+```bash
+poetry install
+```
 
-## Module Overview
+## Verwendung
 
-### Classes
+```python
+from mywatchlist import MyWatchListContainer
 
-### Layout Triggers
+with MyWatchListContainer() as watch_list:
+    watch_list.run_watchlist()
+```
 
-## License & Copyright
+Oder direkt über den Entry Point:
 
-© 2026, Brain Center Höfen. All rights reserved.  
-**Author:** Oliver Rudow (<oliver.rudow@googlemail.com>)  
+```bash
+python -m mywatchlist
+```
+
+## Konfiguration
+
+Die Pfade können über Umgebungsvariablen konfiguriert werden:
+
+| Variable | Standardwert | Beschreibung |
+|---|---|---|
+| `MYWATCHLIST_DATA_DIR` | `~/PycharmProjects/Data` | Verzeichnis für die Datenbankdateien |
+| `MYWATCHLIST_SAFETY_COPY_DIR` | `~/Library/Mobile Documents/...` | Verzeichnis für Sicherheitskopien |
+
+## Paketstruktur
+
+```
+mywatchlist/
+├── __init__.py                      # Package-Exports
+├── myWatchListContainer.py          # Haupt-Orchestrator
+├── myRankingWatchList.py            # Ranking-Berechnung über SQL
+├── myReportTopList.py               # Report-Generierung über SQL
+├── myTableSQLRankingWatchList.py    # SQL-Tabellen-Logik für Ranking
+└── myTableSQLReportTopList.py       # SQL-Tabellen-Logik für Reports
+```
+
+## Abhängigkeiten
+
+Das Paket nutzt folgende externe Pakete:
+
+- `yfinance` — Finanzdaten von Yahoo Finance
+- `pandas` — Datenverarbeitung
+- `mytuple`, `mydatabase`, `myfilebase`, `mysharesdefinition` — Hilfs- und Konfigurationspakete
+- `mystaticwatchlist`, `myanalystwatchlist`, `myderivatewatchlist`, `myfundamentalswatchlist`, `myperformancewatchlist`, `mycalendarwatchlist` — WatchList-Submodule
+- `mytimeseries`, `myyfinance`, `mysharesreport` — Zeitreihen, Finance-API und Report-Generierung
+
+## Lizenz & Urheberrecht
+
+© 2026, Brain Center Höfen. Alle Rechte vorbehalten.  
+**Autor:** Oliver Rudow (oliver.rudow@googlemail.com)  
 **Version:** 0.1.0

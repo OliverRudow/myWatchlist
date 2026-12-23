@@ -1,12 +1,12 @@
 [tool.poetry]
 name = "mywatchlist"
-version = "0.1.0"
+version = "1.0.0"
 description = "Watch list for stocks and ETFs with ranking, scoring, and reporting capabilities."
 authors = ["oliverrudow <oliver.rudow@googlemail.com>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = ">=3.10"
+python = ">=3.14"
 yfinance = "^1.7.0"
 pandas = "^3.1.1"
 mytuple = {path = "../myTuple", develop = true}

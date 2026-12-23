@@ -22,9 +22,6 @@ class MyRankingWatchList(mySQLDataBase.MySQLDataBase):
     Aggregiert Scores aus Analyst, Derivate, Fundamentals und Performance
     zu einem Gesamtranking aller WatchList-Werte.
     """
-    # Tuple Definition
-    _index_tuple: myTuple.MyTuple = dataclasses.field(repr=False, default_factory=myTuple.MyTuple)
-
     # FileBase
     _my_file: myFileBase.MyFileBase = dataclasses.field(repr=False, default_factory=myFileBase.MyFileBase)
 
@@ -134,6 +131,7 @@ class MyRankingWatchList(mySQLDataBase.MySQLDataBase):
 
 if __name__ == "__main__":
     myRanking = MyRankingWatchList('/Users/oliverrudow/PycharmProjects/Data', 'shares_data_base.db')
+    # myRanking.evaluate_overall_credits()
     print(myRanking.query_top_ranking_close_earning_day())
     print('----------------------------------------------')
     print(myRanking.query_top_ranking_close_ex_dividend_day())

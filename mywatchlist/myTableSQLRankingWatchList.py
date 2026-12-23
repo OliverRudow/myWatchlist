@@ -25,6 +25,7 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
 
     # column indices
     _int_ranking_watch_list_quote_isin_column_index: int = dataclasses.field(repr=False, default=0)
+    _int_ranking_watch_list_onvista_attractiveness_score_column_index: int = dataclasses.field(repr=False, default=0)
     _int_ranking_watch_list_analyst_score_column_index: int = dataclasses.field(repr=False, default=0)
     _int_ranking_watch_list_derivate_score_column_index: int = dataclasses.field(repr=False, default=0)
     _int_ranking_watch_list_fundamentals_score_column_index: int = dataclasses.field(repr=False, default=0)
@@ -34,6 +35,7 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
 
     # column names
     _str_ranking_watch_list_quote_isin_column_name: str = dataclasses.field(repr=False, default='')
+    _str_ranking_watch_list_onvista_attractiveness_score_column_name: str = dataclasses.field(repr=False, default='')
     _str_ranking_watch_list_analyst_score_column_name: str = dataclasses.field(repr=False, default='')
     _str_ranking_watch_list_derivate_score_column_name: str = dataclasses.field(repr=False, default='')
     _str_ranking_watch_list_fundamentals_score_column_name: str = dataclasses.field(repr=False, default='')
@@ -43,12 +45,13 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
 
     # value
     _str_ranking_watch_list_quote_isin_value: str = dataclasses.field(repr=False, default='')
-    _float_ranking_watch_list_analyst_score_value: float | None = dataclasses.field(repr=False, default=None)
-    _float_ranking_watch_list_derivate_score_value: float | None = dataclasses.field(repr=False, default=None)
-    _float_ranking_watch_list_fundamentals_score_value: float | None = dataclasses.field(repr=False, default=None)
-    _float_ranking_watch_list_performance_score_value: float | None = dataclasses.field(repr=False, default=None)
-    _float_ranking_watch_list_overall_score_value: float | None = dataclasses.field(repr=False, default=None)
-    _int_ranking_watch_list_shift_value: int | None = dataclasses.field(repr=False, default=None)
+    _float_ranking_watch_list_onvista_attractiveness_score_value: float| str | None = dataclasses.field(repr=False, default=None)
+    _float_ranking_watch_list_analyst_score_value: float| str | None = dataclasses.field(repr=False, default=None)
+    _float_ranking_watch_list_derivate_score_value: float| str | None = dataclasses.field(repr=False, default=None)
+    _float_ranking_watch_list_fundamentals_score_value: float| str | None = dataclasses.field(repr=False, default=None)
+    _float_ranking_watch_list_performance_score_value: float| str | None = dataclasses.field(repr=False, default=None)
+    _float_ranking_watch_list_overall_score_value: float| str | None = dataclasses.field(repr=False, default=None)
+    _int_ranking_watch_list_shift_value: int | str | None = dataclasses.field(repr=False, default=None)
 
     # source tables
     _str_source_table_name_analyst_eval: str = dataclasses.field(repr=False, default="")
@@ -78,6 +81,7 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
     _str_source_table_static_quote_isin_column_name: str = dataclasses.field(repr=False, default='')
     _str_source_table_static_quote_name_column_name: str = dataclasses.field(repr=False, default='')
     _str_source_table_static_quote_industry_column_name: str = dataclasses.field(repr=False, default='')
+    _str_source_table_static_quote_attractiveness_column_name: str = dataclasses.field(repr=False, default='')
 
     # score table
     _str_score_table_name: str = dataclasses.field(repr=False, default='')
@@ -101,6 +105,12 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
 
         # column quote isin
         my_special_tuple = myRankingWatchListDefinitions.TUPLE_RANKING_WATCH_LIST_QUOTE_ISIN
+
+        self._dict_table_settings[my_special_tuple[self._index_tuple.OPTION_NAME]] = (
+            my_special_tuple)[self._index_tuple.DATA_CONTENT]
+
+        # column onvista attractiveness
+        my_special_tuple = myRankingWatchListDefinitions.TUPLE_RANKING_WATCH_LIST_ONVISTA_ATTRACTIVENESS_SCORE
 
         self._dict_table_settings[my_special_tuple[self._index_tuple.OPTION_NAME]] = (
             my_special_tuple)[self._index_tuple.DATA_CONTENT]
@@ -195,6 +205,12 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
 
         self._int_ranking_watch_list_quote_isin_column_index = self.get_column_index_from_list(
             myRankingWatchListDefinitions.TUPLE_RANKING_WATCH_LIST_QUOTE_ISIN)
+
+        self._str_ranking_watch_list_onvista_attractiveness_score_column_name = self.get_column_name_from_dict(
+            myRankingWatchListDefinitions.TUPLE_RANKING_WATCH_LIST_ONVISTA_ATTRACTIVENESS_SCORE)
+
+        self._int_ranking_watch_list_onvista_attractiveness_score_column_index = self.get_column_index_from_list(
+            myRankingWatchListDefinitions.TUPLE_RANKING_WATCH_LIST_ONVISTA_ATTRACTIVENESS_SCORE)
 
         self._str_ranking_watch_list_analyst_score_column_name = self.get_column_name_from_dict(
             myRankingWatchListDefinitions.TUPLE_RANKING_WATCH_LIST_ANALYST_SCORE)
@@ -305,6 +321,9 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
         self._str_source_table_static_quote_industry_column_name = (
             myStaticWatchListDefinitions.TUPLE_STATIC_WATCH_LIST_QUOTE_INDUSTRY)[self._index_tuple.DATA_CONTENT][0]
 
+        self._str_source_table_static_quote_attractiveness_column_name = (
+            myStaticWatchListDefinitions.TUPLE_STATIC_WATCH_LIST_QUOTE_ATTRACTIVENESS)[self._index_tuple.DATA_CONTENT][0]
+
     def _init_score_table(self):
         self._str_score_table_name = myRankingWatchListDefinitions.STR_SCORE_TABLE_NAME
 
@@ -362,6 +381,8 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
                                                  self._str_source_table_analyst_quote_isin_column_name,
                                                  self._str_ranking_watch_list_quote_isin_column_name)
 
+        self._evaluate_onvista_attractiveness_credit()
+
         # update analyst score
         self._update_data_from_source_watch_list(self._str_source_table_name_analyst_eval,
                                                  self._str_source_table_analyst_absolute_score_column_name,
@@ -409,6 +430,47 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
         except sqlite3.OperationalError as err:
 
             print(f'---- Operational Error in {__title__}, {self._insert_data_from_source_watch_list.__name__} ----, \n'
+                  f'---- the Text {str_text} has caused an Error {err} ! ----')
+
+            exit(1)
+
+    def _evaluate_onvista_attractiveness_credit(self) -> None:
+
+        _target_table: str = self._str_table_name
+        _source_table: str = self._str_source_table_name_static
+        _target_col: str = self._str_ranking_watch_list_onvista_attractiveness_score_column_name
+        _source_col: str = self._str_source_table_static_quote_attractiveness_column_name
+        _target_ref: str = self._str_ranking_watch_list_quote_isin_column_name
+        _source_ref: str = self._str_source_table_static_quote_isin_column_name
+
+        #TODO: the parameter 1, 1000, 5.0, 999.0 shall be configurable
+
+        str_text = (f'UPDATE {_target_table} AS t '
+                    f' SET {_target_col} = ( '
+                    f' SELECT CASE '
+                    f'      WHEN s.{_source_col} = -1 THEN  -1 '
+                    f'      WHEN s.{_source_col} BETWEEN 1 AND 1000 '
+                    f'          THEN ROUND(5.0 - (s.{_source_col} -1) * 5.0 / 999.0, 2) '
+                    f'      ELSE NULL '
+                    f' END '
+                    f' FROM {_source_table} AS s '
+                    f' WHERE s.{_source_ref} = t.{_target_ref} '
+                    f' ) '
+                    f' WHERE EXISTS ( '
+                    f'      SELECT 1 '
+                    f'      FROM {_source_table} AS s '
+                    f'      WHERE s.{_source_ref} = t.{_target_ref} '
+                    f' ) ')
+
+        try:
+
+            self._my_sql_cursor.execute(str_text)
+
+            self._my_sql_connection.commit()
+
+        except sqlite3.OperationalError as err:
+
+            print(f'---- Operational Error in {__title__}, {self._evaluate_onvista_attractiveness_credit.__name__} ----, \n'
                   f'---- the Text {str_text} has caused an Error {err} ! ----')
 
             exit(1)
@@ -708,6 +770,7 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
         self._str_ranking_watch_list_quote_isin_value = str_quote_isin
 
         _data[self._str_ranking_watch_list_quote_isin_column_name] = self._str_ranking_watch_list_quote_isin_value
+        _data[self._str_ranking_watch_list_onvista_attractiveness_score_column_name] = self._float_ranking_watch_list_onvista_attractiveness_score_value
         _data[self._str_ranking_watch_list_analyst_score_column_name] = self._float_ranking_watch_list_analyst_score_value
         _data[self._str_ranking_watch_list_derivate_score_column_name] = self._float_ranking_watch_list_derivate_score_value
         _data[self._str_ranking_watch_list_fundamentals_score_column_name] = self._float_ranking_watch_list_fundamentals_score_value
@@ -783,6 +846,8 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
 
         list_result = []
 
+        _query = ''
+
         if self._my_sql_connection and self._my_sql_cursor:
 
             try:
@@ -856,6 +921,8 @@ class MyTableSQLRankingWatchList(myTableSQL.MyTableSQL):
         _str_fundamentals_ratio_dividend_yield: str = self._str_source_table_fundamentals_ratio_dividend_yield_column_name
 
         list_result = []
+
+        _query = ''
 
         if self._my_sql_connection and self._my_sql_cursor:
 

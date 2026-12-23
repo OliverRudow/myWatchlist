@@ -47,9 +47,6 @@ class MyWatchListContainer:
 
     Unterstützt den Kontextmanager (`with`-Statement) für automatischen Cleanup.
     """
-    # Tuple Definition
-    _index_tuple: myTuple.MyTuple = dataclasses.field(repr=False, default_factory=myTuple.MyTuple)
-
     # FileBase
     _my_file: myFileBase.MyFileBase = dataclasses.field(repr=False, default_factory=myFileBase.MyFileBase)
 
